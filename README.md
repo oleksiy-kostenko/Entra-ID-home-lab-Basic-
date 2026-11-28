@@ -344,6 +344,4 @@ AI guided the checks, ran tests and log searches on DC01, retried the registrati
 - Fix the Cloud Sync error and sync my AD to Entra ID
 - Practise Microsoft 365: licences, mailboxes and Teams
 
-## A note on AI
 
-I used AI as a study helper. It guided me through the lab and the practice tickets, made the CSV file, edited screenshots, helped write this page and helped troubleshoot Cloud Sync, as described above.
