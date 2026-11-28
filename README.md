@@ -199,7 +199,30 @@ I scanned the QR code with Microsoft Authenticator and completed the setup. It w
 <img width="480" height="537" alt="image" src="https://github.com/user-attachments/assets/a4aa26cf-d946-46e4-9292-5920bd8b6f0b" />
 
 
-🎫 Ticket 3: New phone
+## Practice ticket 3: New phone
 
-Request: "I got a new phone and can't approve my sign-ins anymore."
+**Request:** Olivia has a new phone and can't approve sign-ins because she no longer has the old one.
+
+**What I did:**
+- Checked which MFA method was registered on her account.
+- Required her to register MFA again.
+- Revoked her sessions.
+- Removed her old Authenticator entry.
+- Signed in as Olivia and set up Microsoft Authenticator again.
+one.
+
+<img width="1888" height="754" alt="image" src="https://github.com/user-attachments/assets/d5e331f4-6612-48b4-bd89-45bdbd6b49bd" />
+ 
+
+<img width="399" height="73" alt="{F5471FE5-E861-4CA9-BC36-9E4D2AFAD8FB}" src="https://github.com/user-attachments/assets/0422c246-32b7-4f75-a7f7-c17005e11699" />
+
+
+**Result:** Microsoft Authenticator was set up on Olivia's account again.
+
+**What I learned:** If a user loses their old phone, an admin can make them register MFA again. In a real company, I would first confirm the person's identity, following the company's process, because an attacker could ask for an MFA reset.
+
+This is a practice scenario in my home lab. I used the same phone to act as the new one.
+
+<img width="809" height="225" alt="{D30D2D0E-19ED-40E7-958D-0BDE2304542F}" src="https://github.com/user-attachments/assets/93540efe-7aea-4866-8265-cb926d175c8c" />
+
 
