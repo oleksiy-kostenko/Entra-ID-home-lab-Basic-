@@ -225,4 +225,36 @@ This is a practice scenario in my home lab. I used the same phone to act as the 
 
 <img width="809" height="225" alt="{D30D2D0E-19ED-40E7-958D-0BDE2304542F}" src="https://github.com/user-attachments/assets/93540efe-7aea-4866-8265-cb926d175c8c" />
 
+### Ticket 4: Failed sign-in
+
+**Request:** "I can't sign in. It says my password is wrong."
+
+**The story:** Olivia tries to sign in and gets stopped at the password screen. For this practice ticket, I caused the problem myself by entering a wrong password in a private browser window, so I could see what a user would see.
+
+**What I saw:** The message said the account or password was incorrect.
+
+<img width="795" height="616" alt="{C41CA659-D0BF-4FB1-9632-0D95859C030E}" src="https://github.com/user-attachments/assets/6e218487-5edc-4eba-b864-9ca84f2b3f1c" />
+
+**What I checked:** As lab.admin, I opened Olivia's sign-in logs and found an entry with the status **Failure**. The times in this view are shown in UTC.
+
+<img width="1885" height="330" alt="image" src="https://github.com/user-attachments/assets/05be0eaa-e0f6-48cf-8908-1872dcdd8217" />
+
+**Cause:** Error code **50126**, invalid username or password. In this test, the cause was the wrong password I entered on purpose.
+<img width="760" height="674" alt="image" src="https://github.com/user-attachments/assets/4576afe7-caa1-49e4-b3ed-1858f959a7b1" />
+
+<img width="740" height="546" alt="image" src="https://github.com/user-attachments/assets/621a6484-52d5-4b57-8a7c-a6d4941b9ca0" />
+
+**Result:** I signed in again with the correct password. The logs show new **Success** entries after the failed attempt.
+
+<img width="832" height="236" alt="image" src="https://github.com/user-attachments/assets/47b00809-6106-4029-b168-dc9a131026e2" />
+I opened the latest one. It shows a successful sign-in with **multifactor authentication** as the requirement.
+
+<img width="740" height="546" alt="image" src="https://github.com/user-attachments/assets/621a6484-52d5-4b57-8a7c-a6d4941b9ca0" />
+
+The entry says the MFA requirement was "satisfied by claim in the token". This means MFA had already been passed and that proof was reused, so this entry alone doesn't mean there was a new phone prompt.
+
+
+**What I learned:** This message mentions both the account and the password, so I shouldn't guess the cause from the screen alone. The next step is to check the user's sign-in logs before changing anything, such as resetting the password.
+
+
 
