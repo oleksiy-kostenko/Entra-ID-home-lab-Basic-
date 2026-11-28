@@ -256,5 +256,21 @@ The entry says the MFA requirement was "satisfied by claim in the token". This m
 
 **What I learned:** This message mentions both the account and the password, so I shouldn't guess the cause from the screen alone. The next step is to check the user's sign-in logs before changing anything, such as resetting the password.
 
+### Ticket 5: Employee leaving
+
+**Request:** "Olivia's internship ends today. Please remove her access."
+
+**The story:** Olivia has finished her HR internship, and HR has asked IT to remove her access. An account left active after someone leaves is a security risk, because the person, or someone with their login details, could still try to use it.
+
+**My plan:**
+1. Check her account and groups before changing anything.
+2. Disable the account to block new sign-ins.
+3. Revoke her sessions to help end access where she's already signed in.
+4. Remove her from the HR group.
+5. Check that she has no admin roles.
+6. Test that she can't sign in.
+
+I won't delete the account yet, because a company may need to keep it for a while, depending on its rules.
+
 
 
