@@ -151,7 +151,7 @@ This was part of setting up the agent. It doesn't start syncing users yet.
 
 **Problem:** The agent setup created the gMSA, but failed when registering with Microsoft: "Connector registration failed".
 
-**What was checked (with AI help):**
+**What was checked:**
 - The registration address resolved in DNS.
 - DC01 could connect to it on port 443.
 - Event Viewer showed a more detailed error: "There was no endpoint listening" at the registration address.
@@ -159,5 +159,47 @@ This was part of setting up the agent. It doesn't start syncing users yet.
 
 **Status:** The cause is still unknown and sync is not set up yet.
 
-I used AI to help troubleshoot. It guided the checks, ran the final connection tests and log searches on DC01, and helped explain the results.
+**Help desk everyday trouble shooting (proving i can walk the talk)**
+
+## Practice ticket 1: New HR intern
+
+**Request:** Olivia Stone is starting as an HR intern and needs an account.
+
+**What I did:**
+- Created her account in Entra ID.
+- Added her details: job title (Intern), department (Human Resources), company, employee ID, hire date and office (Porto).
+- Added her to the HR security group.
+- Did not give her an admin role.
+
+**Why no admin role:** Her job doesn't need admin access. I followed least privilege, which means giving only the access needed for the job. Global Reader can't change settings, but it can view almost all admin information, so it would be too much.
+
+**Result:** I checked that Olivia appeared in the Users list and in the HR group. I haven't tested her sign-in in this ticket.
+
+**What I learned:** Read-only admin access is still admin access. Being in a department doesn't mean someone needs an admin role.
+
+This is a practice scenario in my home lab. The company and employee details are made up.
+
+<img width="890" height="748" alt="image" src="https://github.com/user-attachments/assets/0a3c6802-169c-4c73-800a-2bbaa52260a8" />
+
+### Setting up MFA
+
+After choosing a new password, Olivia was asked to set up multifactor authentication (MFA). I had already checked that security defaults were enabled in this lab, and they require users to register for MFA.
+
+
+**Why:** MFA adds a second step when it's needed, so a stolen password on its own is less likely to be enough to get into the account.
+Since microsoft's authenthicator is used by default this cover 4 layers of security: Something you have, the users phone, something you know, the device's password and something you are, the users Biometric data to allow the app to run and finally a OTP code. so this is a 4 layers security log-in just here.
+
+The QR code connects Microsoft Authenticator to Olivia's account. I hid it for security.
+<img width="480" height="516" alt="image" src="https://github.com/user-attachments/assets/3eeb7f95-1cbc-4e81-b440-bf2ae01f3f03" />
+
+<img width="480" height="579" alt="image" src="https://github.com/user-attachments/assets/0a7372cc-a66f-427f-a9bf-f38df3514944" />
+
+I scanned the QR code with Microsoft Authenticator and completed the setup. It was added to Olivia's account and became her default sign-in method.
+
+<img width="480" height="537" alt="image" src="https://github.com/user-attachments/assets/a4aa26cf-d946-46e4-9292-5920bd8b6f0b" />
+
+
+🎫 Ticket 3: New phone
+
+Request: "I got a new phone and can't approve my sign-ins anymore."
 
