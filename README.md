@@ -322,15 +322,6 @@ I chose "Create gMSA" in the setup wizard. Creating it needs domain admin permis
 
 <p align="center"><img width="700" alt="Connector registration failed error in the setup wizard" src="https://github.com/user-attachments/assets/f9663795-983d-4e08-97a0-3da5c029ead0" /></p>
 
-**What was checked and tried (with AI help):**
-- The registration address resolved in DNS, and DC01 could connect to it on port 443.
-- In a connection test, the certificate was issued by Microsoft. No WinHTTP proxy was set.
-- Event Viewer showed a more detailed error: "There was no endpoint listening" at the registration address.
-- The same error was publicly reported on 21 November 2026. There was no confirmed fix when it was checked on 28 November 2026.
-- Added the TLS 1.2 settings listed in Microsoft's requirements and restarted DC01.
-
-AI guided the checks, ran tests and log searches on DC01, retried the registration once, added the TLS settings and restarted the server.
-
 **Status:** The cause is still unknown and sync is not set up yet.
 
 </details>
